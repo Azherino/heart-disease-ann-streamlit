@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Penyakit Jantung</title>
+</head>
+<body>
+    <h1>Formulir Prediksi Penyakit Jantung</h1>
+    <form id="heart-disease-form">
+        <!-- Formulir input sesuai dengan fitur yang ada di dataset -->
+        <label for="age">Usia:</label><br>
+        <input type="number" id="age" name="age"><br><br>
+
+        <label for="sex">Jenis Kelamin (0 = Perempuan, 1 = Laki-laki):</label><br>
+        <input type="number" id="sex" name="sex"><br><br>
+
+        <label for="chest_pain_type">Jenis Nyeri Dada (0-3):</label><br>
+        <input type="number" id="chest_pain_type" name="chest_pain_type"><br><br>
+
+        <label for="resting_blood_pressure">Tekanan Darah Saat Istirahat:</label><br>
+        <input type="number" id="resting_blood_pressure" name="resting_blood_pressure"><br><br>
+
+        <label for="serum_cholesterol">Kolesterol Serum (mg/dl):</label><br>
+        <input type="number" id="serum_cholesterol" name="serum_cholesterol"><br><br>
+
+        <label for="fasting_blood_sugar">Gula Darah Puasa (0 = <= 120 mg/dl, 1 = > 120 mg/dl):</label><br>
+        <input type="number" id="fasting_blood_sugar" name="fasting_blood_sugar"><br><br>
+
+        <label for="resting_ecg">Hasil EKG Saat Istirahat (0, 1, 2):</label><br>
+        <input type="number" id="resting_ecg" name="resting_ecg"><br><br>
+
+        <label for="max_heart_rate">Detak Jantung Maksimum:</label><br>
+        <input type="number" id="max_heart_rate" name="max_heart_rate"><br><br>
+
+        <label for="exercise_angina">Angina yang Diperburuk oleh Olahraga (0 = Tidak, 1 = Ya):</label><br>
+        <input type="number" id="exercise_angina" name="exercise_angina"><br><br>
+
+        <label for="oldpeak">Oldpeak (Penurunan ST Saat Olahraga):</label><br>
+        <input type="number" id="oldpeak" name="oldpeak"><br><br>
+
+        <label for="slope">Kemiringan Segmen ST Puncak Olahraga:</label><br>
+        <input type="number" id="slope" name="slope"><br><br>
+
+        <label for="num_vessels">Jumlah Pembuluh Darah:</label><br>
+        <input type="number" id="num_vessels" name="num_vessels"><br><br>
+
+        <label for="thal">Thalassemia (0 = Normal, 1 = Defek Tetap, 2 = Defek Reversibel):</label><br>
+        <input type="number" id="thal" name="thal"><br><br>
+
+        <input type="submit" value="Prediksi">
+    </form>
+
+    <h2>Hasil Prediksi:</h2>
+    <p id="prediction-result"></p>
+
+    <script>
+        document.getElementById("heart-disease-form").addEventListener("submit", function(event){
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const data = {};
+            formData.forEach((value, key) => { data[key] = value });
+
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("prediction-result").innerText = `Hasil Prediksi: ${data.prediction}`;
+            });
+        });
+    </script>
+</body>
+</html>
